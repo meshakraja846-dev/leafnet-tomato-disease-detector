@@ -1,0 +1,22 @@
+{
+  "backend/main.mo": "Motoko actor that handles tomato leaf disease detection by accepting image blobs, returning placeholder detection records, and maintaining a capped history of up to 20 records.",
+  "feature_evidence.json": "Feature evidence report mapping implemented features (theme, home page, camera, upload, results, history) to their corresponding source files, components, and test IDs.",
+  "frontend-file-summaries.txt": "JSON document containing one-sentence summaries of each frontend source file, serving as a reference for the project's frontend structure.",
+  "frontend/index.css": "Defines Tailwind base styles and OKLCH CSS custom properties for light and dark themes, covering background, foreground, card, chart, and sidebar color tokens.",
+  "frontend/index.html": "HTML entry point that sets the page title to 'LeafNet — Tomato Disease Detector', links a leaf favicon, and mounts the React app via main.tsx.",
+  "frontend/src/App.tsx": "Configures TanStack Router with routes for Home, Camera, Upload, Results, and History pages, and declares typed HistoryState for passing DetectionRecord and imageUrl between routes.",
+  "frontend/src/components/DetectionResult.tsx": "Reusable card component that displays a leaf image thumbnail, disease label with severity-coded badge, confidence progress bar, disease description, and navigation action buttons.",
+  "frontend/src/components/Layout.tsx": "Shared page layout providing a sticky header with logo, desktop and mobile navigation links, and a footer wrapping all page content.",
+  "frontend/src/hooks/useActor.ts": "React hook that creates and caches an ICP backend actor via TanStack Query, using the current Internet Identity or falling back to an anonymous actor, and invalidates dependent queries when the actor changes.",
+  "frontend/src/hooks/useInternetIdentity.ts": "Provides a React context and hook for Internet Identity authentication, wrapping DFINITY's AuthClient to expose login, logout, and identity state with status tracking.",
+  "frontend/src/hooks/useQueries.ts": "Defines TanStack Query hooks for fetching detection history, submitting disease detection mutations, and clearing history via the backend actor.",
+  "frontend/src/index.css": "Global stylesheet using Tailwind CSS with a nature-inspired (deep green/earthy) design token system, custom utility classes, and Google Fonts imports for Inter and Playfair Display.",
+  "frontend/src/main.tsx": "Application entry point that mounts the React app with TanStack Query and InternetIdentityProvider wrappers around the root App component.",
+  "frontend/src/pages/Camera.tsx": "Camera page component that uses the device camera to capture a photo of a tomato leaf, then submits it for disease detection and navigates to the results page.",
+  "frontend/src/pages/History.tsx": "History page that displays past disease detection records in reverse chronological order with confidence scores, and allows clearing all history via a confirmation dialog.",
+  "frontend/src/pages/Home.tsx": "Landing page with a hero section, feature highlights, and a disease reference list, providing navigation links to the Camera and Upload pages.",
+  "frontend/src/pages/Results.tsx": "Displays tomato leaf disease detection results passed via router state, showing a DetectionResult component with image, disease label, confidence, and timestamp. If no result is present, renders an empty state with links to Camera and Upload pages.",
+  "frontend/src/pages/Upload.tsx": "Provides a drag-and-drop and file-input image upload page supporting JPEG/PNG up to 10MB, with preview, validation errors, and disease detection via a mutation hook that navigates to the Results page on success.",
+  "frontend/tailwind.config.js": "Tailwind CSS configuration extending the default theme with custom fonts (Inter, Playfair Display), OKLCH-based semantic color tokens (leaf, earth, success, warning, sidebar, chart), border radius variants, and plugins for typography, container queries, and animations.",
+  "project_state.json": "Tracks the overall project state for a web-based tomato leaf disease detection app, including architecture notes, existing feature records with IDs and requirement mappings, and image asset requirements."
+}

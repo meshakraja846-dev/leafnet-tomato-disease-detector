@@ -1,0 +1,145 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Playfair+Display:wght@600;700&display=swap');
+
+@layer base {
+    :root {
+        --radius: 0.75rem;
+
+        /* Nature-inspired palette - deep greens & earthy tones */
+        --background: 0.97 0.008 120;
+        --foreground: 0.18 0.04 145;
+
+        --card: 0.99 0.004 120;
+        --card-foreground: 0.18 0.04 145;
+
+        --popover: 0.99 0.004 120;
+        --popover-foreground: 0.18 0.04 145;
+
+        /* Deep forest green primary */
+        --primary: 0.38 0.12 145;
+        --primary-foreground: 0.98 0.005 120;
+
+        /* Earthy secondary */
+        --secondary: 0.92 0.02 80;
+        --secondary-foreground: 0.28 0.06 145;
+
+        --muted: 0.93 0.015 120;
+        --muted-foreground: 0.52 0.04 145;
+
+        /* Sage accent */
+        --accent: 0.88 0.04 145;
+        --accent-foreground: 0.25 0.08 145;
+
+        --destructive: 0.577 0.245 27.325;
+        --destructive-foreground: 0.985 0 0;
+
+        --border: 0.88 0.02 120;
+        --input: 0.88 0.02 120;
+        --ring: 0.38 0.12 145;
+
+        --chart-1: 0.55 0.18 145;
+        --chart-2: 0.65 0.14 80;
+        --chart-3: 0.45 0.12 145;
+        --chart-4: 0.72 0.16 60;
+        --chart-5: 0.60 0.20 145;
+
+        --sidebar: 0.95 0.012 120;
+        --sidebar-foreground: 0.18 0.04 145;
+        --sidebar-primary: 0.38 0.12 145;
+        --sidebar-primary-foreground: 0.98 0.005 120;
+        --sidebar-accent: 0.88 0.04 145;
+        --sidebar-accent-foreground: 0.25 0.08 145;
+        --sidebar-border: 0.88 0.02 120;
+        --sidebar-ring: 0.38 0.12 145;
+
+        /* Custom semantic tokens */
+        --success: 0.52 0.18 145;
+        --success-foreground: 0.98 0.005 120;
+        --warning: 0.72 0.18 55;
+        --warning-foreground: 0.18 0.04 55;
+        --leaf-light: 0.82 0.10 145;
+        --leaf-dark: 0.28 0.10 145;
+        --earth: 0.62 0.08 65;
+        --earth-light: 0.88 0.04 65;
+    }
+
+    .dark {
+        --background: 0.14 0.03 145;
+        --foreground: 0.94 0.015 120;
+
+        --card: 0.18 0.04 145;
+        --card-foreground: 0.94 0.015 120;
+
+        --popover: 0.20 0.04 145;
+        --popover-foreground: 0.94 0.015 120;
+
+        --primary: 0.62 0.18 145;
+        --primary-foreground: 0.12 0.03 145;
+
+        --secondary: 0.24 0.05 145;
+        --secondary-foreground: 0.88 0.015 120;
+
+        --muted: 0.22 0.04 145;
+        --muted-foreground: 0.65 0.04 145;
+
+        --accent: 0.28 0.06 145;
+        --accent-foreground: 0.88 0.015 120;
+
+        --destructive: 0.704 0.191 22.216;
+        --destructive-foreground: 0.205 0 0;
+
+        --border: 1 0 0 / 10%;
+        --input: 1 0 0 / 15%;
+        --ring: 0.62 0.18 145;
+
+        --sidebar: 0.18 0.04 145;
+        --sidebar-foreground: 0.94 0.015 120;
+        --sidebar-primary: 0.62 0.18 145;
+        --sidebar-primary-foreground: 0.12 0.03 145;
+        --sidebar-accent: 0.28 0.06 145;
+        --sidebar-accent-foreground: 0.88 0.015 120;
+        --sidebar-border: 1 0 0 / 10%;
+        --sidebar-ring: 0.62 0.18 145;
+    }
+
+    * {
+        @apply border-border;
+    }
+
+    body {
+        @apply bg-background text-foreground;
+        font-family: 'Inter', system-ui, -apple-system, sans-serif;
+    }
+
+    h1, h2, h3 {
+        font-family: 'Playfair Display', Georgia, serif;
+    }
+}
+
+@layer utilities {
+    .leaf-gradient {
+        background: linear-gradient(135deg, oklch(0.38 0.12 145), oklch(0.52 0.18 145));
+    }
+    .hero-overlay {
+        background: linear-gradient(to bottom, oklch(0.12 0.04 145 / 0.65), oklch(0.18 0.06 145 / 0.80));
+    }
+    .card-organic {
+        border-radius: 1rem;
+        box-shadow: 0 4px 24px oklch(0.38 0.12 145 / 0.10), 0 1px 4px oklch(0.38 0.12 145 / 0.06);
+    }
+    .badge-healthy {
+        background: oklch(0.88 0.10 145);
+        color: oklch(0.28 0.12 145);
+    }
+    .badge-disease {
+        background: oklch(0.92 0.12 30);
+        color: oklch(0.35 0.18 30);
+    }
+    .badge-warning {
+        background: oklch(0.94 0.10 55);
+        color: oklch(0.38 0.14 55);
+    }
+}

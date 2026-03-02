@@ -1,0 +1,65 @@
+{
+  "kind": "spec_vs_diff_report",
+  "version": "1.0",
+  "generatedAt": "2026-03-02T17:57:26.641Z",
+  "summary": "The diff implements most of the requested requirements including frontend theme, landing page, camera capture, image upload, backend detection endpoint, result card, detection history, and static asset references. However, several key requirements have partial or missing implementations: the backend lacks deterministic heuristic classification logic (always returns 'Healthy' with hardcoded 0.95 confidence), stable memory is not used, the history trimming logic is incorrect, and the generated image assets are referenced but not included in the diff.",
+  "missing_requirements": [
+    {
+      "id": "REQ-5",
+      "requirement": "Simulate a YOLO/LeafNet-style classification pipeline using deterministic image feature heuristics based on pixel data patterns, returning varied disease labels. Store detection history in stable memory.",
+      "reason": "The backend always returns 'Healthy' with a hardcoded confidence of 0.95 regardless of input — no heuristic logic based on image byte patterns is implemented. Additionally, detectionHistory uses List.empty which is not declared as a stable var, so it is not stored in stable memory as required.",
+      "evidence": [
+        "backend/main.mo"
+      ]
+    },
+    {
+      "id": "REQ-8",
+      "requirement": "Generate and serve hero background image (hero-bg.dim_1440x600.png) and leaf icon (leaf-icon.dim_128x128.png) from frontend/public/assets/generated.",
+      "reason": "The diff references these image files in Layout.tsx, Home.tsx, and index.html, but the actual image files are not present in the diff as added files under frontend/public/assets/generated/.",
+      "evidence": [
+        "frontend/src/components/Layout.tsx",
+        "frontend/src/pages/Home.tsx",
+        "frontend/index.html"
+      ]
+    }
+  ],
+  "hallucinated_features": [
+    {
+      "description": "Camera switch (front/back) functionality with a SwitchCamera button and switchCamera/currentFacingMode from a useCamera hook.",
+      "reason": "The build request does not mention camera switching between front and back cameras. This feature was added beyond the specified requirements.",
+      "evidence": [
+        "frontend/src/pages/Camera.tsx"
+      ]
+    },
+    {
+      "description": "Drag-and-drop file upload zone in the Upload page.",
+      "reason": "The build request only specifies a file input for JPEG/PNG selection. Drag-and-drop was not requested.",
+      "evidence": [
+        "frontend/src/pages/Upload.tsx"
+      ]
+    }
+  ],
+  "confidence": 0.82,
+  "changed_files": [
+    "all_files_summary.json",
+    "backend/main.mo",
+    "frontend-file-summaries.txt",
+    "frontend/index.css",
+    "frontend/index.html",
+    "frontend/src/App.tsx",
+    "frontend/src/components/DetectionResult.tsx",
+    "frontend/src/components/Layout.tsx",
+    "frontend/src/hooks/useActor.ts",
+    "frontend/src/hooks/useInternetIdentity.ts",
+    "frontend/src/hooks/useQueries.ts",
+    "frontend/src/index.css",
+    "frontend/src/main.tsx",
+    "frontend/src/pages/Camera.tsx",
+    "frontend/src/pages/History.tsx",
+    "frontend/src/pages/Home.tsx",
+    "frontend/src/pages/Results.tsx",
+    "frontend/src/pages/Upload.tsx",
+    "frontend/tailwind.config.js",
+    "project_state.json"
+  ]
+}

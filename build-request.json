@@ -1,0 +1,170 @@
+{
+  "kind": "build_request",
+  "title": "Tomato Leaf Disease Detection Web App with Camera & Upload",
+  "projectName": "LeafNet Detector",
+  "priority": "normal",
+  "requirements": [
+    {
+      "id": "REQ-1",
+      "text": "Create a visually striking frontend theme with a nature/plant-inspired aesthetic: deep green and earthy tones, clean sans-serif typography, card-based layout, and subtle leaf/organic texture accents. Apply this theme consistently across all pages and components.",
+      "target": "frontend",
+      "source": {
+        "messageIds": [
+          "msg-2"
+        ]
+      },
+      "acceptanceCriteria": [
+        "All UI components use the defined color palette (deep greens, earthy tones)",
+        "Typography is consistent throughout the app",
+        "Layout uses card-based design for tool sections",
+        "Theme feels cohesive and plant/nature-inspired"
+      ]
+    },
+    {
+      "id": "REQ-2",
+      "text": "Build a Home/Landing page that introduces the app as a Tomato Leaf Disease Detection tool, explains its two input modes (Live Camera and Image Upload), and provides clear call-to-action buttons to navigate to each mode.",
+      "target": "frontend",
+      "source": {
+        "messageIds": [
+          "msg-2"
+        ]
+      },
+      "acceptanceCriteria": [
+        "Landing page displays the app name and a short description",
+        "Two prominent CTA buttons are visible: 'Open Camera' and 'Upload Image'",
+        "Page is responsive on desktop and mobile"
+      ]
+    },
+    {
+      "id": "REQ-3",
+      "text": "Implement a Live Camera Capture mode that opens the user's device camera via the browser's MediaDevices API (getUserMedia), displays a live video feed, and allows the user to capture a still frame of the tomato leaf with a 'Capture' button. The captured frame should be passed to the detection pipeline.",
+      "target": "frontend",
+      "source": {
+        "messageIds": [
+          "msg-2"
+        ],
+        "quotes": [
+          "open Camera by live to capture tomoto leaf"
+        ]
+      },
+      "acceptanceCriteria": [
+        "Clicking 'Open Camera' requests camera permission and displays live video",
+        "A 'Capture' button freezes the current frame as a still image",
+        "Captured image is displayed as a preview before analysis",
+        "Camera stream is properly stopped after capture or when leaving the mode",
+        "Graceful error message is shown if camera permission is denied"
+      ]
+    },
+    {
+      "id": "REQ-4",
+      "text": "Implement an Image Upload mode that allows users to select a tomato leaf image from their local device via a file input (JPEG/PNG). The selected image should be previewed on screen and passed to the detection pipeline.",
+      "target": "frontend",
+      "source": {
+        "messageIds": [
+          "msg-2"
+        ],
+        "quotes": [
+          "Upload tomoto leaf imaged"
+        ]
+      },
+      "acceptanceCriteria": [
+        "A clearly labeled file input button accepts JPEG and PNG images",
+        "Selected image is displayed as a preview after selection",
+        "Only image file types (JPEG, PNG) are accepted",
+        "User can re-select a different image"
+      ]
+    },
+    {
+      "id": "REQ-5",
+      "text": "Build a backend endpoint in the Motoko actor that accepts a tomato leaf image (provided as a Blob/byte array from the frontend), simulates a YOLO/LeafNet-style classification pipeline using deterministic image feature heuristics (e.g., based on pixel data patterns), and returns a detection result indicating whether the leaf is 'Healthy' or the specific disease detected (e.g., 'Early Blight', 'Late Blight', 'Leaf Mold', 'Bacterial Spot', 'Healthy'). Store detection history (timestamp, result label, confidence score) in stable memory.",
+      "target": "backend",
+      "source": {
+        "messageIds": [
+          "msg-2"
+        ],
+        "quotes": [
+          "detect Leaf disease or not"
+        ]
+      },
+      "acceptanceCriteria": [
+        "Backend exposes a function accepting image byte data and returning a detection result",
+        "Result includes a disease label and a confidence percentage",
+        "Detection history entries are stored with timestamp and result",
+        "A query function returns the list of past detection results"
+      ]
+    },
+    {
+      "id": "REQ-6",
+      "text": "After image capture or upload, display a loading state while the image is being analyzed, then show the detection result in a clearly styled result card. The result card must show: the analyzed image thumbnail, the disease label (or 'Healthy'), a confidence score percentage, and a color-coded indicator (green for Healthy, red/orange for diseased). Include a brief description of the detected condition.",
+      "target": "frontend",
+      "source": {
+        "messageIds": [
+          "msg-2"
+        ],
+        "quotes": [
+          "detect Leaf disease or not"
+        ]
+      },
+      "acceptanceCriteria": [
+        "Loading spinner or progress indicator is visible during analysis",
+        "Result card shows the image thumbnail, label, confidence score, and color indicator",
+        "Green styling is used for 'Healthy' results; red/orange for disease detections",
+        "A short description of the disease (or healthy note) is shown below the label",
+        "User can dismiss or reset the result to analyze another image"
+      ]
+    },
+    {
+      "id": "REQ-7",
+      "text": "Add a Detection History page or section that displays the last 20 detection records retrieved from the backend, each showing: timestamp, disease label, confidence score, and a status badge. Include a 'Clear History' button that wipes all stored records.",
+      "target": "both",
+      "source": {
+        "messageIds": [
+          "msg-2"
+        ]
+      },
+      "acceptanceCriteria": [
+        "History page lists up to 20 past detections from the backend",
+        "Each record shows timestamp, label, confidence score, and color-coded status badge",
+        "'Clear History' button removes all records from backend stable storage",
+        "Empty state message is shown when no history exists"
+      ]
+    },
+    {
+      "id": "REQ-8",
+      "text": "Generate a hero background image for the landing page featuring a lush green tomato plant with leaves in a soft-focus garden setting, and a small tomato leaf icon for use in UI elements and favicon.",
+      "target": "frontend",
+      "source": {
+        "messageIds": [
+          "msg-2"
+        ]
+      },
+      "acceptanceCriteria": [
+        "Hero background image is rendered on the landing page",
+        "Leaf icon is used in the header/navbar",
+        "Images are served from frontend/public/assets/generated"
+      ]
+    }
+  ],
+  "constraints": [
+    "All Motoko logic must reside in a single actor in backend/main.mo",
+    "Do not integrate external AI/ML APIs (OpenAI, cloud inference services); detection logic must run within the Motoko actor using heuristic simulation",
+    "Do not modify any files under frontend/src/hooks/ or frontend/src/components/ui",
+    "Generated images must be served as static assets from frontend/public/assets/generated — not through the backend",
+    "Camera access must use the browser MediaDevices API (getUserMedia) only"
+  ],
+  "nonGoals": [
+    "Real YOLO neural network model inference (not supported in Motoko/ICP environment)",
+    "Integration with external image processing or cloud ML APIs",
+    "User authentication or login (Internet Identity not required for this app)",
+    "Multi-crop detection beyond tomato leaves",
+    "Mobile native app features (push notifications, GPS)",
+    "Real-time video stream analysis — only still frame capture is analyzed"
+  ],
+  "imageRequirements": {
+    "required": [
+      "Lush green tomato plant with large leaves in a soft-focus garden background, warm natural lighting, photorealistic style (hero-bg.dim_1440x600.png)",
+      "Minimalist flat tomato leaf illustration icon on transparent background, vivid green with subtle vein detail (leaf-icon.dim_128x128.png)"
+    ],
+    "edits": []
+  }
+}

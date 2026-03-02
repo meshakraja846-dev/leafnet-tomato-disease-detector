@@ -1,0 +1,109 @@
+{
+  "schemaVersion": "1.0.0",
+  "projectStateVersion": 3,
+  "summary": "Web-based tomato leaf disease detection application using YOLO/LeafNet. Users can capture tomato leaf images via live camera or upload images to detect whether the leaf has a disease. Built as a web application with image processing capabilities.",
+  "architectural_notes": [
+    "Use YOLO or LeafNet model for image-based tomato leaf disease classification",
+    "Frontend must access device camera via WebRTC/getUserMedia API for live capture",
+    "Support both live camera capture and static image upload as input methods"
+  ],
+  "known_issues": [],
+  "isFixRequest": false,
+  "imageRequirements": "## Required Images\n- Lush green tomato plant with large leaves in a soft-focus garden background, warm natural lighting, photorealistic style (hero-bg.dim_1440x600.png)\n- Minimalist flat tomato leaf illustration icon on transparent background, vivid green with subtle vein detail (leaf-icon.dim_128x128.png)",
+  "existing_features": [
+    {
+      "id": "feature-create-a-visually-striking-frontend-theme-with-a-nature-plant-inspired-aesthetic-deep-green-and-earthy-tones-clean-sans-serif-typography-card-based-layout-and-subtle-leaf-organic-texture-accents-apply-this-theme-consistently-across-all-pages-and-components",
+      "title": "Create a visually striking frontend theme with a nature/plant-inspired aesthetic: deep green and earthy tones, clean sans-serif typography, card-based layout, and subtle leaf/organic texture accents. Apply this theme consistently across all pages and components.",
+      "reqIds": [
+        "REQ-1"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-build-a-home-landing-page-that-introduces-the-app-as-a-tomato-leaf-disease-detection-tool-explains-its-two-input-modes-live-camera-and-image-upload-and-provides-clear-call-to-action-buttons-to-navigate-to-each-mode",
+      "title": "Build a Home/Landing page that introduces the app as a Tomato Leaf Disease Detection tool, explains its two input modes (Live Camera and Image Upload), and provides clear call-to-action buttons to navigate to each mode.",
+      "reqIds": [
+        "REQ-2"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-implement-a-live-camera-capture-mode-that-opens-the-user-s-device-camera-via-the-browser-s-mediadevices-api-getusermedia-displays-a-live-video-feed-and-allows-the-user-to-capture-a-still-frame-of-the-tomato-leaf-with-a-capture-button-the-captured-frame-should-be-passed-to-the-detection-pipeline",
+      "title": "Implement a Live Camera Capture mode that opens the user's device camera via the browser's MediaDevices API (getUserMedia), displays a live video feed, and allows the user to capture a still frame of the tomato leaf with a 'Capture' button. The captured frame should be passed to the detection pipeline.",
+      "reqIds": [
+        "REQ-3"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-implement-an-image-upload-mode-that-allows-users-to-select-a-tomato-leaf-image-from-their-local-device-via-a-file-input-jpeg-png-the-selected-image-should-be-previewed-on-screen-and-passed-to-the-detection-pipeline",
+      "title": "Implement an Image Upload mode that allows users to select a tomato leaf image from their local device via a file input (JPEG/PNG). The selected image should be previewed on screen and passed to the detection pipeline.",
+      "reqIds": [
+        "REQ-4"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-after-image-capture-or-upload-display-a-loading-state-while-the-image-is-being-analyzed-then-show-the-detection-result-in-a-clearly-styled-result-card-the-result-card-must-show-the-analyzed-image-thumbnail-the-disease-label-or-healthy-a-confidence-score-percentage-and-a-color-coded-indicator-green-for-healthy-red-orange-for-diseased-include-a-brief-description-of-the-detected-condition",
+      "title": "After image capture or upload, display a loading state while the image is being analyzed, then show the detection result in a clearly styled result card. The result card must show: the analyzed image thumbnail, the disease label (or 'Healthy'), a confidence score percentage, and a color-coded indicator (green for Healthy, red/orange for diseased). Include a brief description of the detected condition.",
+      "reqIds": [
+        "REQ-6"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-add-a-detection-history-page-or-section-that-displays-the-last-20-detection-records-retrieved-from-the-backend-each-showing-timestamp-disease-label-confidence-score-and-a-status-badge-include-a-clear-history-button-that-wipes-all-stored-records",
+      "title": "Add a Detection History page or section that displays the last 20 detection records retrieved from the backend, each showing: timestamp, disease label, confidence score, and a status badge. Include a 'Clear History' button that wipes all stored records.",
+      "reqIds": [
+        "REQ-7"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-generate-a-hero-background-image-for-the-landing-page-featuring-a-lush-green-tomato-plant-with-leaves-in-a-soft-focus-garden-setting-and-a-small-tomato-leaf-icon-for-use-in-ui-elements-and-favicon",
+      "title": "Generate a hero background image for the landing page featuring a lush green tomato plant with leaves in a soft-focus garden setting, and a small tomato leaf icon for use in UI elements and favicon.",
+      "reqIds": [
+        "REQ-8"
+      ],
+      "version": 1
+    }
+  ],
+  "new_feature_requests": [
+    {
+      "id": "AR-1",
+      "summary": "Live camera capture for tomato leaf images",
+      "reqIds": [],
+      "status": "pending"
+    },
+    {
+      "id": "AR-2",
+      "summary": "Image upload functionality for tomato leaf photos",
+      "reqIds": [],
+      "status": "pending"
+    },
+    {
+      "id": "AR-3",
+      "summary": "YOLO/LeafNet-based tomato leaf disease detection from captured or uploaded images",
+      "reqIds": [],
+      "status": "pending"
+    },
+    {
+      "id": "AR-4",
+      "summary": "Display detection results (disease detected or healthy) to the user",
+      "reqIds": [],
+      "status": "pending"
+    },
+    {
+      "id": "AR-9",
+      "summary": "Build a backend endpoint in the Motoko actor that accepts a tomato leaf image (provided as a Blob/byte array from the frontend), simulates a YOLO/LeafNet-style classification pipeline using deterministic image feature heuristics (e.g., based on pixel data patterns), and returns a detection result indicating whether the leaf is 'Healthy' or the specific disease detected (e.g., 'Early Blight', 'Late Blight', 'Leaf Mold', 'Bacterial Spot', 'Healthy'). Store detection history (timestamp, result label, confidence score) in stable memory.",
+      "reqIds": [
+        "REQ-5"
+      ],
+      "status": "pending"
+    }
+  ],
+  "gameProjectType": "none",
+  "projectName": "LeafNet Tomato Disease Detector",
+  "clarification_mode": "instant",
+  "clarification_rounds": 0
+}

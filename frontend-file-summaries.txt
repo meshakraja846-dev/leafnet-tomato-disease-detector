@@ -1,0 +1,14 @@
+{
+  "frontend/src/index.css": "Global styles with a nature-inspired OKLCH color system featuring deep forest greens and earthy tones, custom typography using Inter and Playfair Display fonts, and utility classes for leaf gradients, hero overlays, and disease badge styles.",
+  "frontend/tailwind.config.js": "Extended Tailwind configuration with custom font families (Inter/Playfair Display), nature-inspired color tokens (leaf, earth, success, warning), organic border radii, leaf-themed box shadows, and custom animations.",
+  "frontend/index.html": "HTML entry point with updated page title and leaf icon favicon.",
+  "frontend/src/hooks/useQueries.ts": "React Query hooks for all backend operations: fetching detection history, running disease detection mutations, and clearing history with automatic cache invalidation.",
+  "frontend/src/App.tsx": "Main app component with TanStack Router configuration; adds `HistoryState` interface declaration to register `result` (DetectionRecord) and `imageUrl` as typed router history state fields for passing data between pages.",
+  "frontend/src/components/Layout.tsx": "Shared layout wrapper with a sticky header/navbar featuring the leaf logo, navigation links, mobile hamburger menu, and a footer with attribution and caffeine.ai link.",
+  "frontend/src/pages/Home.tsx": "Landing page with a hero section using the background image, two CTA cards for Camera and Upload modes, feature highlights, and a list of detectable tomato diseases.",
+  "frontend/src/pages/Camera.tsx": "Live camera capture page using the useCamera hook; removed the invalid `'timeout'` case from the error type switch statement, folding it into the `default` handler to match the actual `CameraError` type union.",
+  "frontend/src/pages/Upload.tsx": "Image upload page with drag-and-drop zone, file validation, image preview, and backend disease detection that navigates to `/results` passing the result and image URL via typed router history state.",
+  "frontend/src/components/DetectionResult.tsx": "Reusable detection result card showing image thumbnail, disease label with color-coded severity badge, confidence progress bar, disease description, and action buttons.",
+  "frontend/src/pages/Results.tsx": "Results display page that reads detection data from router history state using `useRouterState()` hook (replacing the invalid `router.state.location.state` cast), rendering the DetectionResult component or an empty state prompt.",
+  "frontend/src/pages/History.tsx": "Detection history page showing up to 20 past analyses with timestamps, disease badges, confidence scores, summary stats, and a confirmation dialog for clearing all records."
+}

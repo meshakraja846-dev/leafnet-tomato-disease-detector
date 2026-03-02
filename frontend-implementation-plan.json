@@ -1,0 +1,161 @@
+{
+  "kind": "implementation_plan",
+  "version": "1.0",
+  "title": "LeafNet Detector - Tomato Leaf Disease Detection Frontend",
+  "requirements": [
+    {
+      "id": "REQ-1",
+      "summary": "Apply nature-inspired theme with deep greens, earthy tones, and plant aesthetic across all pages",
+      "acceptanceCriteria": [
+        "All UI components use the defined color palette (deep greens, earthy tones)",
+        "Typography is consistent throughout the app",
+        "Layout uses card-based design for tool sections",
+        "Theme feels cohesive and plant/nature-inspired"
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/index.css",
+          "operation": "modify",
+          "description": "Add CSS custom properties for nature-inspired color palette (deep greens: #1a4d2e, #2d5f3f, #4f7942; earthy tones: #8b7355, #a0826d, #c9b8a8) and apply to root, body, and component base classes. Define typography stack with clean sans-serif (system-ui, -apple-system, sans-serif). Add utility classes for card layouts with subtle organic texture overlays (background patterns or borders)."
+        },
+        {
+          "path": "frontend/tailwind.config.js",
+          "operation": "modify",
+          "description": "Extend Tailwind theme with custom color palette matching the nature aesthetic: primary (deep green shades), secondary (earthy brown tones), accent (lighter green for highlights), and semantic colors (success green, warning orange, error red). Configure custom font family for consistent typography. Add custom border-radius values for organic, softer card corners."
+        }
+      ]
+    },
+    {
+      "id": "REQ-2",
+      "summary": "Create Home/Landing page introducing the app with two CTA buttons for Camera and Upload modes",
+      "acceptanceCriteria": [
+        "Landing page displays the app name and a short description",
+        "Two prominent CTA buttons are visible: 'Open Camera' and 'Upload Image'",
+        "Page is responsive on desktop and mobile"
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/pages/Home.tsx",
+          "operation": "create",
+          "description": "Create landing page component that displays 'LeafNet Detector' title, tagline explaining tomato leaf disease detection, and introductory paragraph about the two input modes. Include two prominent call-to-action buttons styled as cards: 'Open Camera' (navigates to /camera) and 'Upload Image' (navigates to /upload). Use the hero background image at frontend/public/assets/generated/hero-bg.dim_1440x600.png as a background element. Ensure responsive layout with cards stacking vertically on mobile."
+        },
+        {
+          "path": "frontend/src/App.tsx",
+          "operation": "modify",
+          "description": "Import and configure React Router (react-router-dom) with routes for Home (/), Camera mode (/camera), Upload mode (/upload), and Detection History (/history). Set Home as the default route. Wrap the app with a shared Layout component that includes navigation and applies the theme."
+        },
+        {
+          "path": "frontend/src/components/Layout.tsx",
+          "operation": "create",
+          "description": "Create layout wrapper component with a header/navbar containing the app logo (using leaf-icon.dim_128x128.png from frontend/public/assets/generated/leaf-icon.dim_128x128.png), app name, and navigation links to Home, Camera, Upload, and History pages. Use consistent spacing and the nature-inspired theme. Include an Outlet for nested routes."
+        }
+      ]
+    },
+    {
+      "id": "REQ-3",
+      "summary": "Implement Live Camera Capture mode using the camera component with video preview and capture button",
+      "acceptanceCriteria": [
+        "Clicking 'Open Camera' requests camera permission and displays live video",
+        "A 'Capture' button freezes the current frame as a still image",
+        "Captured image is displayed as a preview before analysis",
+        "Camera stream is properly stopped after capture or when leaving the mode",
+        "Graceful error message is shown if camera permission is denied"
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/pages/Camera.tsx",
+          "operation": "create",
+          "description": "Create camera capture page using the camera component's useCamera hook. Configure with facingMode: 'environment', width: 1280, height: 720, quality: 0.9, format: 'image/jpeg'. Display video preview with explicit dimensions (width: 100%, aspect-ratio: 16/9, min-height for stability). Show camera controls: Start Camera, Stop Camera, and Capture Photo buttons. Handle camera errors with user-friendly messages for permission denied, not supported, not found, and timeout scenarios. After capture, display the captured image as a preview and provide an 'Analyze' button that sends the image to the backend detectDisease function. Show loading state during analysis and navigate to results view on completion. Ensure buttons are disabled appropriately based on camera state (isLoading, isActive). Verify the component's usage instructions before implementing."
+        }
+      ]
+    },
+    {
+      "id": "REQ-4",
+      "summary": "Implement Image Upload mode with file input, preview, and validation for JPEG/PNG",
+      "acceptanceCriteria": [
+        "A clearly labeled file input button accepts JPEG and PNG images",
+        "Selected image is displayed as a preview after selection",
+        "Only image file types (JPEG, PNG) are accepted",
+        "User can re-select a different image"
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/pages/Upload.tsx",
+          "operation": "create",
+          "description": "Create image upload page with a styled file input button (or a drag-and-drop zone) that accepts only image/jpeg and image/png MIME types. On file selection, validate file type and size (e.g., max 10MB), then display a preview of the selected image using FileReader and an img element. Include a 'Change Image' button to allow re-selection. Provide an 'Analyze' button that converts the image to a Uint8Array and calls the backend detectDisease function. Show loading spinner during analysis and navigate to results view on completion. Display validation errors if file type is incorrect."
+        }
+      ]
+    },
+    {
+      "id": "REQ-6",
+      "summary": "Display detection results in a styled card with image thumbnail, disease label, confidence, color indicator, and description",
+      "acceptanceCriteria": [
+        "Loading spinner or progress indicator is visible during analysis",
+        "Result card shows the image thumbnail, label, confidence score, and color indicator",
+        "Green styling is used for 'Healthy' results; red/orange for disease detections",
+        "A short description of the disease (or healthy note) is shown below the label",
+        "User can dismiss or reset the result to analyze another image"
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/components/DetectionResult.tsx",
+          "operation": "create",
+          "description": "Create a reusable detection result card component that accepts props: imageUrl (thumbnail), disease label, confidence score, and optionally a timestamp. Display the image thumbnail at the top, followed by the disease label in large text with a color-coded badge (green background for 'Healthy', red/orange for disease names). Show confidence score as a percentage with a progress bar or badge. Include a brief static description for each disease type (Early Blight, Late Blight, Leaf Mold, Bacterial Spot, Healthy) below the label. Add action buttons: 'Analyze Another' (navigates back to home or clears state) and 'View History' (navigates to /history). Use card-based layout with shadow and padding consistent with the theme."
+        },
+        {
+          "path": "frontend/src/pages/Results.tsx",
+          "operation": "create",
+          "description": "Create results page that receives detection data via React Router state (from Camera or Upload pages). Display a loading spinner while waiting for backend response. Once data is available, render the DetectionResult component with the analyzed image, disease label, and confidence score. If navigation state is missing, show a message prompting the user to perform an analysis first and provide a link back to the home page."
+        },
+        {
+          "path": "frontend/src/App.tsx",
+          "operation": "modify",
+          "description": "Add route for Results page (/results) to the router configuration. Ensure Camera and Upload pages navigate to /results with detection data passed via router state after successful analysis."
+        }
+      ]
+    },
+    {
+      "id": "REQ-7",
+      "summary": "Add Detection History page displaying last 20 records with timestamp, label, confidence, and Clear History button",
+      "acceptanceCriteria": [
+        "History page lists up to 20 past detections from the backend",
+        "Each record shows timestamp, label, confidence score, and color-coded status badge",
+        "'Clear History' button removes all records from backend stable storage",
+        "Empty state message is shown when no history exists"
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/pages/History.tsx",
+          "operation": "create",
+          "description": "Create detection history page that fetches the list of detection records from the backend getDetectionHistory function on mount. Display up to 20 records in a scrollable list or table, each row showing: formatted timestamp (date and time), disease label with color-coded badge (green for Healthy, red/orange for diseases), and confidence score as a percentage. Include a 'Clear History' button at the top that calls the backend clearHistory function and refreshes the list. Show an empty state message with an illustration or icon when no history exists, prompting the user to perform their first analysis. Handle loading and error states gracefully."
+        }
+      ]
+    },
+    {
+      "id": "REQ-8",
+      "summary": "Wire generated hero background and leaf icon images into the landing page and UI elements",
+      "acceptanceCriteria": [
+        "Hero background image is rendered on the landing page",
+        "Leaf icon is used in the header/navbar",
+        "Images are served from frontend/public/assets/generated"
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/pages/Home.tsx",
+          "operation": "modify",
+          "description": "Add the hero background image from frontend/public/assets/generated/hero-bg.dim_1440x600.png as a background element for the landing page hero section. Use CSS background-image with background-size: cover and background-position: center to ensure responsive display. Apply a semi-transparent overlay if needed for text readability."
+        },
+        {
+          "path": "frontend/src/components/Layout.tsx",
+          "operation": "modify",
+          "description": "Import and display the leaf icon from frontend/public/assets/generated/leaf-icon.dim_128x128.png in the header/navbar next to the app name. Scale appropriately (e.g., 32x32 or 48x48 pixels) for navbar use. Ensure the icon is also used as the favicon by referencing it in the HTML head."
+        },
+        {
+          "path": "frontend/index.html",
+          "operation": "modify",
+          "description": "Update the favicon link in the HTML head to reference frontend/public/assets/generated/leaf-icon.dim_128x128.png. Ensure proper rel and type attributes for icon display across browsers."
+        }
+      ]
+    }
+  ]
+}

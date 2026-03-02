@@ -1,0 +1,145 @@
+{
+  "kind": "feature_evidence_report",
+  "features": [
+    {
+      "featureId": "feature-create-a-visually-striking-frontend-theme-with-a-nature-plant-inspired-aesthetic-deep-green-and-earthy-tones-clean-sans-serif-typography-card-based-layout-and-subtle-leaf-organic-texture-accents-apply-this-theme-consistently-across-all-pages-and-components",
+      "featureTitle": "Create a visually striking frontend theme with a nature/plant-inspired aesthetic: deep green and earthy tones, clean sans-serif typography, card-based layout, and subtle leaf/organic texture accents. Apply this theme consistently across all pages and components.",
+      "files": [
+        "frontend/src/index.css",
+        "frontend/tailwind.config.js"
+      ],
+      "components": [
+        "camera@1.0.0",
+        "core-infrastructure@1.0.2",
+        "shadcn-ui@1.0.0",
+        "build-template-react@1.0.0",
+        "initial-app@1.0.0",
+        "github-export-icp-cli@1.0.0"
+      ],
+      "testIds": [
+        "REQ-1"
+      ],
+      "confidence": "high"
+    },
+    {
+      "featureId": "feature-build-a-home-landing-page-that-introduces-the-app-as-a-tomato-leaf-disease-detection-tool-explains-its-two-input-modes-live-camera-and-image-upload-and-provides-clear-call-to-action-buttons-to-navigate-to-each-mode",
+      "featureTitle": "Build a Home/Landing page that introduces the app as a Tomato Leaf Disease Detection tool, explains its two input modes (Live Camera and Image Upload), and provides clear call-to-action buttons to navigate to each mode.",
+      "files": [
+        "frontend/src/App.tsx",
+        "frontend/src/components/Layout.tsx",
+        "frontend/src/pages/Home.tsx"
+      ],
+      "components": [
+        "camera@1.0.0",
+        "core-infrastructure@1.0.2",
+        "shadcn-ui@1.0.0",
+        "build-template-react@1.0.0",
+        "initial-app@1.0.0",
+        "github-export-icp-cli@1.0.0"
+      ],
+      "testIds": [
+        "REQ-2"
+      ],
+      "confidence": "high"
+    },
+    {
+      "featureId": "feature-implement-a-live-camera-capture-mode-that-opens-the-user-s-device-camera-via-the-browser-s-mediadevices-api-getusermedia-displays-a-live-video-feed-and-allows-the-user-to-capture-a-still-frame-of-the-tomato-leaf-with-a-capture-button-the-captured-frame-should-be-passed-to-the-detection-pipeline",
+      "featureTitle": "Implement a Live Camera Capture mode that opens the user's device camera via the browser's MediaDevices API (getUserMedia), displays a live video feed, and allows the user to capture a still frame of the tomato leaf with a 'Capture' button. The captured frame should be passed to the detection pipeline.",
+      "files": [
+        "frontend/src/pages/Camera.tsx"
+      ],
+      "components": [
+        "camera@1.0.0",
+        "core-infrastructure@1.0.2",
+        "shadcn-ui@1.0.0",
+        "build-template-react@1.0.0",
+        "initial-app@1.0.0",
+        "github-export-icp-cli@1.0.0"
+      ],
+      "testIds": [
+        "REQ-3"
+      ],
+      "confidence": "high"
+    },
+    {
+      "featureId": "feature-implement-an-image-upload-mode-that-allows-users-to-select-a-tomato-leaf-image-from-their-local-device-via-a-file-input-jpeg-png-the-selected-image-should-be-previewed-on-screen-and-passed-to-the-detection-pipeline",
+      "featureTitle": "Implement an Image Upload mode that allows users to select a tomato leaf image from their local device via a file input (JPEG/PNG). The selected image should be previewed on screen and passed to the detection pipeline.",
+      "files": [
+        "frontend/src/pages/Upload.tsx"
+      ],
+      "components": [
+        "camera@1.0.0",
+        "core-infrastructure@1.0.2",
+        "shadcn-ui@1.0.0",
+        "build-template-react@1.0.0",
+        "initial-app@1.0.0",
+        "github-export-icp-cli@1.0.0"
+      ],
+      "testIds": [
+        "REQ-4"
+      ],
+      "confidence": "high"
+    },
+    {
+      "featureId": "feature-after-image-capture-or-upload-display-a-loading-state-while-the-image-is-being-analyzed-then-show-the-detection-result-in-a-clearly-styled-result-card-the-result-card-must-show-the-analyzed-image-thumbnail-the-disease-label-or-healthy-a-confidence-score-percentage-and-a-color-coded-indicator-green-for-healthy-red-orange-for-diseased-include-a-brief-description-of-the-detected-condition",
+      "featureTitle": "After image capture or upload, display a loading state while the image is being analyzed, then show the detection result in a clearly styled result card. The result card must show: the analyzed image thumbnail, the disease label (or 'Healthy'), a confidence score percentage, and a color-coded indicator (green for Healthy, red/orange for diseased). Include a brief description of the detected condition.",
+      "files": [
+        "frontend/src/App.tsx",
+        "frontend/src/components/DetectionResult.tsx",
+        "frontend/src/pages/Results.tsx"
+      ],
+      "components": [
+        "camera@1.0.0",
+        "core-infrastructure@1.0.2",
+        "shadcn-ui@1.0.0",
+        "build-template-react@1.0.0",
+        "initial-app@1.0.0",
+        "github-export-icp-cli@1.0.0"
+      ],
+      "testIds": [
+        "REQ-6"
+      ],
+      "confidence": "high"
+    },
+    {
+      "featureId": "feature-add-a-detection-history-page-or-section-that-displays-the-last-20-detection-records-retrieved-from-the-backend-each-showing-timestamp-disease-label-confidence-score-and-a-status-badge-include-a-clear-history-button-that-wipes-all-stored-records",
+      "featureTitle": "Add a Detection History page or section that displays the last 20 detection records retrieved from the backend, each showing: timestamp, disease label, confidence score, and a status badge. Include a 'Clear History' button that wipes all stored records.",
+      "files": [
+        "frontend/src/pages/History.tsx"
+      ],
+      "components": [
+        "camera@1.0.0",
+        "core-infrastructure@1.0.2",
+        "shadcn-ui@1.0.0",
+        "build-template-react@1.0.0",
+        "initial-app@1.0.0",
+        "github-export-icp-cli@1.0.0"
+      ],
+      "testIds": [
+        "REQ-7"
+      ],
+      "confidence": "high"
+    },
+    {
+      "featureId": "feature-generate-a-hero-background-image-for-the-landing-page-featuring-a-lush-green-tomato-plant-with-leaves-in-a-soft-focus-garden-setting-and-a-small-tomato-leaf-icon-for-use-in-ui-elements-and-favicon",
+      "featureTitle": "Generate a hero background image for the landing page featuring a lush green tomato plant with leaves in a soft-focus garden setting, and a small tomato leaf icon for use in UI elements and favicon.",
+      "files": [
+        "frontend/index.html",
+        "frontend/src/components/Layout.tsx",
+        "frontend/src/pages/Home.tsx"
+      ],
+      "components": [
+        "camera@1.0.0",
+        "core-infrastructure@1.0.2",
+        "shadcn-ui@1.0.0",
+        "build-template-react@1.0.0",
+        "initial-app@1.0.0",
+        "github-export-icp-cli@1.0.0"
+      ],
+      "testIds": [
+        "REQ-8"
+      ],
+      "confidence": "high"
+    }
+  ]
+}
